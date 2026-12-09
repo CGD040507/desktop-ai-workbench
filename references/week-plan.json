@@ -1,0 +1,10 @@
+{
+  "goal": "核对周会数据并形成一份可追溯的简报",
+  "tasks": [
+    {"id":"counts","worker":"antigravity","title":"核对计数","brief":"周报原始记录：本周计划 8 项，按时完成 5 项、延期完成 1 项、未完成 2 项。只用文字给出总数勾稽等式、已完成项数、按时完成率。","accept":"给出计数等式和清楚的分母。","review":true},
+    {"id":"rates","worker":"deepseek","title":"独立计算比率","brief":"本周计划 8 项，按时完成 5 项、延期完成 1 项、未完成 2 项。独立计算整体完成率与按时完成率。","accept":"报告两个分子、分母及百分比。"},
+    {"id":"outline","worker":"workbuddy","title":"拟定管理层简报结构","brief":"为周会设计三行简报结构，分别呈现交付事实、延期原因待核实项、下一步责任。仅给结构。","accept":"能区分事实与待核实原因。"},
+    {"id":"check","worker":"antigravity","title":"用上游结果复算","needs":["counts"],"brief":"读取 counts 的上游回复，根据其中的数据算出已完成但延期的项目占全部计划的比例。只回复算式及百分比。","accept":"分子为延期完成项数，分母为全部计划。"},
+    {"id":"brief","worker":"workbuddy","title":"汇编周会简报","needs":["rates","outline","check"],"brief":"使用三份上游回复形成 150 字以内的管理层简报。引用来源任务名；把无法证实的原因列为待追问。","accept":"数值有出处，百分比口径明确。","review":true}
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "桌面 AI 并行工作台"
+  short_description: "让 Codex 按任务依赖调度三个桌面 AI，并行执行、复核交接并断点续跑"
+  default_prompt: "使用 $desktop-ai-workbench 拆分我的任务，调度三个桌面 AI 并行完成，最后核验并交付汇总。"
